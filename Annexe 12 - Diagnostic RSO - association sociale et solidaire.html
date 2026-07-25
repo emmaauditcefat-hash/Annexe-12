@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnostic RSO — Associations ESS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --ink:     #1C2B2A;
+  --ink2:    #3D5250;
+  --mist:    #8FA8A6;
+  --line:    #D8E8E6;
+  --bg:      #F5FAF9;
+  --white:   #FDFEFE;
+
+  --g:   #2D6B4A;   --g1: #52A876;  --g2: #C6ECD8;  --g3: #EBF8F0;
+  --b:   #1D5F8A;   --b1: #4B93C1;  --b2: #C0DEF0;  --b3: #EBF5FB;
+  --o:   #B55C1A;   --o1: #E0884A;  --o2: #F7D9BF;  --o3: #FDF3EB;
+  --p:   #5B2D8A;   --p1: #9B6EC8;  --p2: #DDD0F0;  --p3: #F4F0FC;
+
+  --r0: #D94040; --r1: #E8943A; --r2: #D4B730; --r3: #4CAF70; --r4: #2D8A52;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+/* ─── HEADER ─── */
+.header {
+  background: var(--ink);
+  padding: 32px 52px 26px;
+
+}
+.header-left { flex: 1; }
+.header-eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--g1);
+  margin-bottom: 10px;
+}
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--white);
+  line-height: 1.15;
+}
+.header h1 i { color: var(--g1); font-style: italic; }
+.header-sub { color: var(--mist); font-size: 12.5px; margin-top: 7px; font-weight: 300; }
+.header-pill {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 10px;
+  padding: 14px 20px;
+  text-align: right;
+  flex-shrink: 0;
+}
+.header-pill strong { display: block; color: var(--g1); font-size: 13px; margin-bottom: 3px; }
+.header-pill span { color: rgba(255,255,255,0.45); font-size: 11px; }
+
+/* ─── MAIN TABS ─── */
+.main-nav {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  padding: 0 52px;
+}
+.main-tab {
+  padding: 16px 22px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mist);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  bottom: -1px;
+  transition: color .2s;
+  white-space: nowrap;
+}
+.main-tab:hover { color: var(--ink2); }
+.main-tab.active { color: var(--g); border-bottom-color: var(--g); font-weight: 600; }
+.tab-badge {
+  width: 18px; height: 18px;
+  border-radius: 5px;
+  background: var(--g2);
+  color: var(--g);
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.main-tab.active .tab-badge { background: var(--g); color: white; }
+
+/* ─── CONTENT ─── */
+.page { display: none; padding: 40px 52px 60px; }
+.page.active { display: block; }
+
+/* ─── TYPOGRAPHY ─── */
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.page-desc { color: var(--mist); font-size: 12.5px; max-width: 760px; margin-bottom: 28px; line-height: 1.6; }
+
+/* ─── CALLOUT ─── */
+.callout {
+  border-radius: 0 10px 10px 0;
+  padding: 12px 16px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  border-left: 4px solid;
+}
+.callout-info  { background: var(--b3); border-color: var(--b1); color: var(--b); }
+.callout-warn  { background: var(--o3); border-color: var(--o1); color: var(--o); }
+.callout strong { font-weight: 700; }
+
+/* ─── SECTION ─── */
+.section { margin-bottom: 36px; }
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.section-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.si-green  { background: var(--g2); }
+.si-blue   { background: var(--b2); }
+.si-orange { background: var(--o2); }
+.section-title-sm {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  color: var(--ink);
+}
+.section-title-sub { font-size: 11.5px; color: var(--mist); margin-top: 2px; }
+
+/* ─── GRID ─── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+
+/* ─── CARD ─── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+.card-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--mist);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.card-label::before {
+  content: '';
+  width: 3px; height: 13px;
+  border-radius: 2px;
+  background: var(--g);
+  display: block;
+}
+
+/* ─── TABLE ─── */
+.dt { width: 100%; border-collapse: collapse; }
+.dt th {
+  background: var(--ink);
+  color: white;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  padding: 9px 13px;
+  text-align: left;
+}
+.dt th:first-child { border-radius: 8px 0 0 0; }
+.dt th:last-child  { border-radius: 0 8px 0 0; }
+.dt td {
+  padding: 9px 13px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  font-size: 12.5px;
+}
+.dt tr:nth-child(even) td { background: var(--bg); }
+.dt tr:hover td { background: var(--g3); }
+.dt select, .dt input[type=text] {
+  width: 100%; border: none; background: transparent;
+  font-size: 12.5px; font-family: 'Outfit',sans-serif; padding: 1px 4px; color: var(--ink);
+}
+.dt select:focus, .dt input:focus {
+  background: white; border: 1px solid var(--g1); border-radius: 4px; outline: none;
+}
+.tip-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--mist); color: white; font-size: 8px; font-weight: 700;
+  cursor: help; margin-left: 3px; vertical-align: middle; position: relative;
+}
+.tip-icon:hover::after {
+  content: attr(data-t);
+  position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+  background: var(--ink); color: white; font-size: 11px; padding: 6px 9px;
+  border-radius: 6px; white-space: normal; max-width: 220px; line-height: 1.4;
+  z-index: 200; font-weight: 400; pointer-events: none;
+}
+
+/* ─── FORM ─── */
+label.fl { display: block; font-size: 12px; color: var(--ink2); margin-bottom: 4px; font-weight: 500; }
+input[type=text], input[type=date], select, textarea {
+  width: 100%; padding: 8px 11px;
+  border: 1px solid var(--line); border-radius: 7px;
+  font-family: 'Outfit',sans-serif; font-size: 13px; color: var(--ink);
+  background: white; outline: none; transition: border-color .2s, box-shadow .2s;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--g1); box-shadow: 0 0 0 3px rgba(82,168,118,.14);
+}
+textarea { resize: vertical; min-height: 64px; }
+.field { margin-bottom: 13px; }
+
+/* ─── FINANCEUR CARD ─── */
+.fin-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.fin-head {
+  padding: 10px 16px; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1px;
+  display: flex; align-items: center; gap: 8px;
+}
+.fin-body { padding: 14px 16px; background: white; }
+.fin-pub  .fin-head { background: var(--b3); color: var(--b); }
+.fin-fond .fin-head { background: var(--o3); color: var(--o); }
+.fin-ess  .fin-head { background: var(--g3); color: var(--g); }
+
+/* ─── 4 AXES RECAP ─── */
+.axes-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 16px; }
+.axe-mini {
+  border-radius: 10px; padding: 14px; border: 1px solid var(--line);
+  background: white; cursor: pointer; transition: box-shadow .2s;
+}
+.axe-mini:hover { box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.axe-mini-icon { font-size: 22px; margin-bottom: 8px; }
+.axe-mini-name { font-size: 11.5px; font-weight: 700; margin-bottom: 4px; }
+.axe-mini-desc { font-size: 11px; color: var(--mist); line-height: 1.4; }
+
+/* ─── DIAG TABS ─── */
+.diag-nav {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px;
+}
+.diag-tab {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 18px; border-radius: 24px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; border: 2px solid transparent; transition: all .18s;
+}
+.dt-g { background: var(--g3); color: var(--g); border-color: var(--g2); }
+.dt-g.on { background: var(--g); color: white; border-color: var(--g); }
+.dt-s { background: var(--b3); color: var(--b); border-color: var(--b2); }
+.dt-s.on { background: var(--b); color: white; border-color: var(--b); }
+.dt-e { background: #EBF8F0; color: #2D6B2A; border-color: #C6ECC8; }
+.dt-e.on { background: #2D6B2A; color: white; border-color: #2D6B2A; }
+.dt-soc { background: var(--p3); color: var(--p); border-color: var(--p2); }
+.dt-soc.on { background: var(--p); color: white; border-color: var(--p); }
+
+.dpanel { display: none; }
+.dpanel.on { display: block; }
+
+/* ─── AXLE HEADER ─── */
+.axe-head {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 20px; border-radius: 10px; margin-bottom: 24px;
+  border-left: 5px solid;
+}
+.ah-g   { background: var(--g3); border-color: var(--g); }
+.ah-s   { background: var(--b3); border-color: var(--b); }
+.ah-e   { background: #EBF8F0; border-color: #2D6B2A; }
+.ah-soc { background: var(--p3); border-color: var(--p); }
+.axe-head-emoji { font-size: 28px; line-height: 1; flex-shrink: 0; }
+.ah-title {
+  font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 3px;
+}
+.ah-g   .ah-title { color: var(--g); }
+.ah-s   .ah-title { color: var(--b); }
+.ah-e   .ah-title { color: #2D6B2A; }
+.ah-soc .ah-title { color: var(--p); }
+.ah-sub { font-size: 12px; color: var(--mist); line-height: 1.5; }
+
+/* ─── SUB-SECTION LABEL ─── */
+.sub-label {
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1.3px; padding: 5px 13px; border-radius: 6px;
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 20px 0 10px;
+}
+.sl-g   { background: var(--g2); color: var(--g); }
+.sl-s   { background: var(--b2); color: var(--b); }
+.sl-e   { background: #C6ECC8; color: #2D6B2A; }
+.sl-soc { background: var(--p2); color: var(--p); }
+
+/* ─── QUESTION BLOCK ─── */
+.qb {
+  background: white; border: 1px solid var(--line); border-radius: 11px;
+  margin-bottom: 12px; overflow: hidden; transition: box-shadow .2s;
+}
+.qb:hover { box-shadow: 0 3px 12px rgba(0,0,0,.07); }
+.qb-head {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 14px 18px; cursor: pointer; user-select: none;
+}
+.qnum {
+  width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; margin-top: 1px;
+}
+.qn-g   { background: var(--g2); color: var(--g); }
+.qn-s   { background: var(--b2); color: var(--b); }
+.qn-e   { background: #C6ECC8; color: #2D6B2A; }
+.qn-soc { background: var(--p2); color: var(--p); }
+
+.qtext { flex: 1; }
+.qlabel { font-size: 13.5px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.qsub   { font-size: 11.5px; color: var(--mist); margin-top: 3px; font-style: italic; }
+.qscore { flex-shrink: 0; }
+
+.qbody { padding: 0 18px 16px; border-top: 1px solid var(--bg); }
+.qbody.shut { display: none; }
+
+/* ─── SCALE ─── */
+.scale {
+  display: flex; gap: 6px; margin: 12px 0 10px; flex-wrap: wrap;
+}
+.sopt { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+.sopt input { display: none; }
+.sbtn {
+  width: 46px; height: 42px; border-radius: 9px;
+  border: 2px solid var(--line); background: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; transition: all .14s;
+  cursor: pointer; color: var(--mist);
+}
+.sopt:hover .sbtn { border-color: var(--g1); color: var(--g); }
+.sleg { font-size: 9.5px; color: var(--mist); text-align: center; max-width: 46px; line-height: 1.2; }
+
+.sopt input[value="0"]:checked + .sbtn { background:#D94040; border-color:#D94040; color:white; }
+.sopt input[value="1"]:checked + .sbtn { background:#E8943A; border-color:#E8943A; color:white; }
+.sopt input[value="2"]:checked + .sbtn { background:#D4B730; border-color:#D4B730; color:white; }
+.sopt input[value="3"]:checked + .sbtn { background:#4CAF70; border-color:#4CAF70; color:white; }
+.sopt input[value="4"]:checked + .sbtn { background:var(--g); border-color:var(--g); color:white; }
+
+.obs-field { margin-top: 6px; }
+.obs-field label { font-size: 11px; color: var(--mist); margin-bottom: 3px; }
+.obs-field textarea { min-height: 50px; font-size: 12px; background: var(--bg); }
+
+/* ─── SCORE BADGE ─── */
+.sc-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 700;
+  min-width: 44px;
+}
+.sc0 { background: #FDE8E8; color: #D94040; }
+.sc1 { background: #FDE9D4; color: #E8943A; }
+.sc2 { background: #FBF5CC; color: #B89B10; }
+.sc3 { background: #DFF5E8; color: #2D8A52; }
+.sc4 { background: var(--g2); color: var(--g); }
+
+/* ─── SCORE PANEL ─── */
+.layout-diag {
+  display: grid; grid-template-columns: 1fr 260px; gap: 24px; align-items: start;
+}
+.score-panel {
+  background: white; border: 1px solid var(--line); border-radius: 14px;
+  padding: 22px; position: sticky; top: 20px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.06);
+}
+.sp-title { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--mist); margin-bottom: 18px; }
+.circle-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 22px; }
+.circle {
+  width: 92px; height: 92px; border-radius: 50%; position: relative;
+  background: conic-gradient(var(--g) 0deg, var(--line) 0deg);
+  display: flex; align-items: center; justify-content: center;
+  transition: background .5s; margin-bottom: 8px;
+}
+.circle::before {
+  content: ''; position: absolute; width: 70px; height: 70px;
+  background: white; border-radius: 50%;
+}
+.circle-val {
+  position: relative; z-index: 1;
+  font-family: 'Playfair Display', serif; font-size: 22px; color: var(--ink);
+}
+.circle-label { font-size: 11.5px; color: var(--mist); font-weight: 500; }
+
+.axe-row { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.axe-name { font-size: 12px; font-weight: 500; min-width: 84px; color: var(--ink2); }
+.bar-wrap { flex: 1; height: 5px; background: var(--line); border-radius: 3px; }
+.bar-fill { height: 100%; border-radius: 3px; transition: width .5s; }
+.bf-g   { background: var(--g); }
+.bf-s   { background: var(--b); }
+.bf-e   { background: #2D6B2A; }
+.bf-soc { background: var(--p); }
+.axe-pct { font-size: 11px; font-weight: 700; min-width: 32px; text-align: right; }
+.ap-g   { color: var(--g); }
+.ap-s   { color: var(--b); }
+.ap-e   { color: #2D6B2A; }
+.ap-soc { color: var(--p); }
+
+.niveau-box { border-radius: 8px; padding: 10px 12px; font-size: 12px; font-weight: 600; text-align: center; margin-top: 14px; }
+.niv-d  { background: #FDE8E8; color: #D94040; }
+.niv-en { background: var(--o3); color: var(--o); }
+.niv-av { background: var(--b3); color: var(--b); }
+.niv-ex { background: var(--g3); color: var(--g); }
+
+.reco-list { margin-top: 14px; }
+.reco-hd { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.2px; color: var(--mist); margin-bottom: 8px; }
+.reco-item { font-size: 11.5px; color: var(--ink2); padding: 3px 0; display: flex; gap: 6px; }
+.reco-item::before { content: '→'; color: var(--g); font-weight: 700; flex-shrink: 0; }
+
+/* ─── BTN ─── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: 8px; font-family: 'Outfit', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer; border: none;
+  transition: all .18s;
+}
+.btn-main { background: var(--g); color: white; }
+.btn-main:hover { background: var(--ink); }
+.btn-out { background: white; color: var(--g); border: 2px solid var(--g); }
+.btn-out:hover { background: var(--g3); }
+
+.btn-row { display: flex; gap: 10px; margin-top: 12px; }
+.sep { border: none; border-top: 1px solid var(--line); margin: 28px 0; }
+
+/* ─── IMPACT TABLE ─── */
+.imp-badge {
+  display: inline-block; padding: 2px 8px; border-radius: 10px;
+  font-size: 10.5px; font-weight: 700; white-space: nowrap;
+}
+.imp-pos { background: var(--g2); color: var(--g); }
+.imp-neg { background: #FDE8E8; color: #D94040; }
+
+.prio-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 700;
+  background: var(--bg); color: var(--mist); min-width: 54px;
+}
+.prio-haute  { background: #FDE8E8; color: #D94040; }
+.prio-moyenne { background: #FDF3EB; color: var(--o); }
+.prio-faible  { background: var(--g3); color: var(--g); }
+
+.add-row td { padding: 8px 13px; background: var(--bg); }
+.btn-add {
+  background: none; border: 1px dashed var(--mist); border-radius: 6px;
+  padding: 5px 14px; font-size: 12px; color: var(--mist); cursor: pointer;
+  font-family: 'Outfit', sans-serif; transition: all .15s;
+}
+.btn-add:hover { border-color: var(--g); color: var(--g); background: var(--g3); }
+.imp-table-wrap { overflow-x: auto; }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <div class="header-eyebrow">Mémoire DEC — Emma Lamane-Lamothe</div>
+    <h1>Diagnostic de Maturité <i>RSO</i><br>Association de l'Économie Sociale et Solidaire</h1>
+    <p class="header-sub">Outil expert-comptable — Spécialisé Économie Sociale et Solidaire</p>
+  </div>
+
+</header>
+
+<!-- MAIN NAV -->
+<nav class="main-nav">
+  <button class="main-tab active" onclick="goPage('p1',this)">
+    <span class="tab-badge">1</span>Informations RSO Existantes
+  </button>
+  <button class="main-tab" onclick="goPage('p2',this)">
+    <span class="tab-badge">2</span>Diagnostic de Maturité RSO
+  </button>
+  <button class="main-tab" onclick="goPage('p3',this)">
+    <span class="tab-badge">3</span>Impacts
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════
+     PAGE 1 — INFORMATIONS RSO EXISTANTES
+══════════════════════════════════════ -->
+<div id="p1" class="page active">
+
+  <h2 class="page-title">Informations RSO Existantes</h2>
+  <p class="page-desc">Recensement des pratiques déjà en place <em>avant</em> la démarche VSME. Les questions sur la constitution de l'équipe projet, le rétroplanning, le budget et les outils informatiques ont été traitées lors de l'entretien de gouvernance (Annexe 7) et ne sont donc pas reprises ici.</p>
+
+  <div class="callout callout-info">
+    <strong>Finalité de cet onglet :</strong> Recenser l'information RSO actuellement disponible au sein de l'association afin de jauger sa structuration existante et d'identifier les pratiques déjà formalisées avant d'entamer la démarche de diagnostic.
+  </div>
+
+  <!-- A — DOCUMENTS -->
+  <div class="section">
+    <div class="section-head">
+      <div class="section-icon si-green">📋</div>
+      <div>
+        <div class="section-title-sm">A — Documents fondateurs et démarches antérieures</div>
+        <div class="section-title-sub">Niveau : 0 = Inexistant · 1 = Informel · 2 = Partiel · 3 = Formalisé</div>
+      </div>
+    </div>
+    <div class="g2">
+      <div class="card">
+        <div class="card-label">Documents structurants</div>
+        <table class="dt">
+          <thead><tr><th>Document</th><th>Existence</th><th>Année</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Statuts associatifs <span class="tip-icon" data-t="Vérifier mentions ESS : lucrativité limitée, gouvernance démocratique">i</span></td>
+              <td><select><option>—</option><option>Oui — À jour</option><option>Oui — À actualiser</option><option>Non</option></select></td>
+              <td><input type="text" placeholder="Ex : 2019"></td>
+            </tr>
+            <tr>
+              <td>Règlement intérieur</td>
+              <td><select><option>—</option><option>Oui — À jour</option><option>Oui — À actualiser</option><option>Non</option></select></td>
+              <td><input type="text"></td>
+            </tr>
+            <tr>
+              <td>Projet associatif / Projet social <span class="tip-icon" data-t="Document clé ESS — décrit la mission sociale et les valeurs portées par l'association">i</span></td>
+              <td><select><option>—</option><option>Oui — À jour</option><option>Oui — À actualiser</option><option>Non</option></select></td>
+              <td><input type="text"></td>
+            </tr>
+            <tr>
+              <td>Charte éthique / valeurs formalisées</td>
+              <td><select><option>—</option><option>Oui — À jour</option><option>Oui — À actualiser</option><option>Non</option></select></td>
+              <td><input type="text"></td>
+            </tr>
+            <tr>
+              <td>Rapport d'activité annuel</td>
+              <td><select><option>—</option><option>Oui — À jour</option><option>Oui — À actualiser</option><option>Non</option></select></td>
+              <td><input type="text"></td>
+            </tr>
+            <tr>
+              <td>Rapport financier / comptes approuvés en AG</td>
+              <td><select><option>—</option><option>Oui</option><option>Non</option></select></td>
+              <td><input type="text"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-label">Démarches RSO antérieures</div>
+        <table class="dt">
+          <thead><tr><th>Démarche</th><th>Statut</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Label / certification ESS <span class="tip-icon" data-t="Ex : Lucie 26000, ESUS agréé, B Corp, Emmaüs Connect…">i</span></td>
+              <td><select><option>—</option><option>Obtenu</option><option>En cours</option><option>Non concerné</option></select></td>
+              <td><input type="text" placeholder="Préciser…"></td>
+            </tr>
+            <tr>
+              <td>Bilan carbone / GES</td>
+              <td><select><option>—</option><option>Réalisé</option><option>Partiel</option><option>Non réalisé</option></select></td>
+              <td><input type="text"></td>
+            </tr>
+            <tr>
+              <td>Mesure d'impact social</td>
+              <td><select><option>—</option><option>Oui</option><option>En projet</option><option>Non</option></select></td>
+              <td><input type="text"></td>
+            </tr>
+            <tr>
+              <td>Bilan social / BDESE</td>
+              <td><select><option>—</option><option>Oui</option><option>Partiel</option><option>Non</option></select></td>
+              <td><input type="text"></td>
+            </tr>
+            <tr>
+              <td>Démarche qualité (ISO, etc.)</td>
+              <td><select><option>—</option><option>Oui</option><option>Non</option></select></td>
+              <td><input type="text"></td>
+            </tr>
+            <tr>
+              <td>Rapport d'activité avec données ESG</td>
+              <td><select><option>—</option><option>Oui</option><option>Partiel</option><option>Non</option></select></td>
+              <td><input type="text"></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-out" onclick="window.print()">🖨️ Imprimer</button>
+    <button class="btn btn-main" onclick="goPage('p2', document.querySelectorAll('.main-tab')[1])">Passer au diagnostic →</button>
+  </div>
+</div>>
+
+<!-- ══════════════════════════════════════
+     PAGE 2 — DIAGNOSTIC
+══════════════════════════════════════ -->
+<div id="p2" class="page">
+
+  <h2 class="page-title">Diagnostic de Maturité RSO</h2>
+  <p class="page-desc">Évaluation sur 4 axes. Pour chaque question : <strong>0 = Inexistant</strong> · <strong>1 = Embryonnaire</strong> · <strong>2 = En cours</strong> · <strong>3 = Avancé</strong> · <strong>4 = Exemplaire</strong>. Cliquer sur une question pour la dérouler et saisir les observations.</p>
+
+  <!-- SOUS-ONGLETS -->
+  <div class="diag-nav">
+    <button class="diag-tab dt-g on"  onclick="goDiag('dg',this)"><span>🏛️</span>Gouvernance</button>
+    <button class="diag-tab dt-s"     onclick="goDiag('ds',this)"><span>🤝</span>Social</button>
+    <button class="diag-tab dt-e"     onclick="goDiag('de',this)"><span>🌿</span>Environnement</button>
+    <button class="diag-tab dt-soc"   onclick="goDiag('dsoc',this)"><span>🌍</span>Sociétal</button>
+  </div>
+
+  <div class="layout-diag">
+
+    <!-- ─── QUESTIONS ─── -->
+    <div>
+
+    <!-- ══ GOUVERNANCE ══ -->
+    <div id="dg" class="dpanel on">
+      <div class="axe-head ah-g">
+        <div class="axe-head-emoji">🏛️</div>
+        <div>
+          <div class="ah-title">Gouvernance Participative</div>
+          <div class="ah-sub">Pilier central de l'ESS — Évaluer le modèle de gouvernance, les modalités de prise de décision et le degré de participation des membres.</div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-g">1.1 Modèle de gouvernance & prise de décision</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-g">G1</div>
+          <div class="qtext">
+            <div class="qlabel">Les instances (CA, bureau, AG) fonctionnent-elles selon un mode participatif formalisé ?</div>
+          </div>
+          <div class="qscore"><span id="sc-g1" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="g1" value="0" onchange="note('g1',0)"><span class="sbtn">0</span><span class="sleg">Inexistant</span></label>
+            <label class="sopt"><input type="radio" name="g1" value="1" onchange="note('g1',1)"><span class="sbtn">1</span><span class="sleg">CA seul décide</span></label>
+            <label class="sopt"><input type="radio" name="g1" value="2" onchange="note('g1',2)"><span class="sbtn">2</span><span class="sleg">Consultation partielle</span></label>
+            <label class="sopt"><input type="radio" name="g1" value="3" onchange="note('g1',3)"><span class="sbtn">3</span><span class="sleg">Mode participatif</span></label>
+            <label class="sopt"><input type="radio" name="g1" value="4" onchange="note('g1',4)"><span class="sbtn">4</span><span class="sleg">Formalisé & évalué</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label>
+          <textarea placeholder="Décrire le mode de gouvernance actuel de l'association…"></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-g">G2</div>
+          <div class="qtext">
+            <div class="qlabel">Les modalités de prise de décision sont-elles formalisées et connues de tous ?</div>
+          </div>
+          <div class="qscore"><span id="sc-g2" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="g2" value="0" onchange="note('g2',0)"><span class="sbtn">0</span><span class="sleg">Informel</span></label>
+            <label class="sopt"><input type="radio" name="g2" value="1" onchange="note('g2',1)"><span class="sbtn">1</span><span class="sleg">Verbal</span></label>
+            <label class="sopt"><input type="radio" name="g2" value="2" onchange="note('g2',2)"><span class="sbtn">2</span><span class="sleg">Partiellement écrit</span></label>
+            <label class="sopt"><input type="radio" name="g2" value="3" onchange="note('g2',3)"><span class="sbtn">3</span><span class="sleg">Écrit & accessible</span></label>
+            <label class="sopt"><input type="radio" name="g2" value="4" onchange="note('g2',4)"><span class="sbtn">4</span><span class="sleg">Formalisé + évalué</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-g">G3</div>
+          <div class="qtext">
+            <div class="qlabel">La rotation des responsabilités (postes de gouvernance) est-elle pratiquée ?</div>
+          </div>
+          <div class="qscore"><span id="sc-g3" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="g3" value="0" onchange="note('g3',0)"><span class="sbtn">0</span><span class="sleg">Jamais</span></label>
+            <label class="sopt"><input type="radio" name="g3" value="1" onchange="note('g3',1)"><span class="sbtn">1</span><span class="sleg">Rare</span></label>
+            <label class="sopt"><input type="radio" name="g3" value="2" onchange="note('g3',2)"><span class="sbtn">2</span><span class="sleg">Ponctuel</span></label>
+            <label class="sopt"><input type="radio" name="g3" value="3" onchange="note('g3',3)"><span class="sbtn">3</span><span class="sleg">Encouragé</span></label>
+            <label class="sopt"><input type="radio" name="g3" value="4" onchange="note('g3',4)"><span class="sbtn">4</span><span class="sleg">Règle formalisée</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-g">1.2 Inclusion & participation des parties prenantes</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-g">G4</div>
+          <div class="qtext">
+            <div class="qlabel">Les bénévoles sont-ils associés aux décisions stratégiques au-delà de leur rôle opérationnel ?</div>
+          </div>
+          <div class="qscore"><span id="sc-g4" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="g4" value="0" onchange="note('g4',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="g4" value="1" onchange="note('g4',1)"><span class="sbtn">1</span><span class="sleg">Information seule</span></label>
+            <label class="sopt"><input type="radio" name="g4" value="2" onchange="note('g4',2)"><span class="sbtn">2</span><span class="sleg">Consultation ponct.</span></label>
+            <label class="sopt"><input type="radio" name="g4" value="3" onchange="note('g4',3)"><span class="sbtn">3</span><span class="sleg">Implication régulière</span></label>
+            <label class="sopt"><input type="radio" name="g4" value="4" onchange="note('g4',4)"><span class="sbtn">4</span><span class="sleg">Co-construction</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea placeholder="Décrire comment les bénévoles sont associés aux décisions stratégiques…"></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-g">G5</div>
+          <div class="qtext">
+            <div class="qlabel">Les bénéficiaires (personnes en insertion) participent-ils à l'évaluation des actions et à certaines décisions ?</div>
+          </div>
+          <div class="qscore"><span id="sc-g5" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="g5" value="0" onchange="note('g5',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="g5" value="1" onchange="note('g5',1)"><span class="sbtn">1</span><span class="sleg">Informel</span></label>
+            <label class="sopt"><input type="radio" name="g5" value="2" onchange="note('g5',2)"><span class="sbtn">2</span><span class="sleg">Enquêtes satis.</span></label>
+            <label class="sopt"><input type="radio" name="g5" value="3" onchange="note('g5',3)"><span class="sbtn">3</span><span class="sleg">Espaces dédiés</span></label>
+            <label class="sopt"><input type="radio" name="g5" value="4" onchange="note('g5',4)"><span class="sbtn">4</span><span class="sleg">Co-gouvernance</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea placeholder="Décrire les espaces de participation des personnes accueillies…"></textarea></div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-g">1.3 Transparence & communication interne</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-g">G6</div>
+          <div class="qtext">
+            <div class="qlabel">Les informations financières et stratégiques sont-elles partagées avec l'ensemble des parties prenantes internes ?</div>
+          </div>
+          <div class="qscore"><span id="sc-g6" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="g6" value="0" onchange="note('g6',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="g6" value="1" onchange="note('g6',1)"><span class="sbtn">1</span><span class="sleg">Direction seule</span></label>
+            <label class="sopt"><input type="radio" name="g6" value="2" onchange="note('g6',2)"><span class="sbtn">2</span><span class="sleg">Partiel</span></label>
+            <label class="sopt"><input type="radio" name="g6" value="3" onchange="note('g6',3)"><span class="sbtn">3</span><span class="sleg">Large diffusion</span></label>
+            <label class="sopt"><input type="radio" name="g6" value="4" onchange="note('g6',4)"><span class="sbtn">4</span><span class="sleg">Open governance</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-g">G7</div>
+          <div class="qtext">
+            <div class="qlabel">Existe-t-il des mécanismes formalisés pour recueillir et intégrer les retours des membres et bénéficiaires ?</div>
+          </div>
+          <div class="qscore"><span id="sc-g7" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="g7" value="0" onchange="note('g7',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="g7" value="1" onchange="note('g7',1)"><span class="sbtn">1</span><span class="sleg">Informel</span></label>
+            <label class="sopt"><input type="radio" name="g7" value="2" onchange="note('g7',2)"><span class="sbtn">2</span><span class="sleg">Ponctuel</span></label>
+            <label class="sopt"><input type="radio" name="g7" value="3" onchange="note('g7',3)"><span class="sbtn">3</span><span class="sleg">Régulier</span></label>
+            <label class="sopt"><input type="radio" name="g7" value="4" onchange="note('g7',4)"><span class="sbtn">4</span><span class="sleg">Intégré & suivi</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+    </div><!-- /dg -->
+
+    <!-- ══ SOCIAL ══ -->
+    <div id="ds" class="dpanel">
+      <div class="axe-head ah-s">
+        <div class="axe-head-emoji">🤝</div>
+        <div>
+          <div class="ah-title">Social — RH, QVT, Compétences & Égalité</div>
+          <div class="ah-sub">Spécialisé ESS : salariés, bénévoles ET bénéficiaires en insertion couverts dans chaque sous-thème — QVT, dialogue social, compétences, égalité des chances.</div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-s">2.1 Santé, sécurité & qualité de vie au travail</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-s">S1</div>
+          <div class="qtext">
+            <div class="qlabel">Le DUERP est-il à jour et couvre-t-il les risques spécifiques au public fragile accueilli ?</div>
+          </div>
+          <div class="qscore"><span id="sc-s1" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="s1" value="0" onchange="note('s1',0)"><span class="sbtn">0</span><span class="sleg">Inexistant</span></label>
+            <label class="sopt"><input type="radio" name="s1" value="1" onchange="note('s1',1)"><span class="sbtn">1</span><span class="sleg">Obsolète</span></label>
+            <label class="sopt"><input type="radio" name="s1" value="2" onchange="note('s1',2)"><span class="sbtn">2</span><span class="sleg">À jour partiel</span></label>
+            <label class="sopt"><input type="radio" name="s1" value="3" onchange="note('s1',3)"><span class="sbtn">3</span><span class="sleg">Complet</span></label>
+            <label class="sopt"><input type="radio" name="s1" value="4" onchange="note('s1',4)"><span class="sbtn">4</span><span class="sleg">Spéc. ESS intégrées</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label>
+          <textarea placeholder="Décrire l'état du DUERP et son adaptation aux risques spécifiques de l'association…"></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-s">S2</div>
+          <div class="qtext">
+            <div class="qlabel">Des dispositifs QVT adaptés à la réalité du secteur de l'insertion existent-ils (charge émotionnelle, épuisement militant) ?</div>
+          </div>
+          <div class="qscore"><span id="sc-s2" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="s2" value="0" onchange="note('s2',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="s2" value="1" onchange="note('s2',1)"><span class="sbtn">1</span><span class="sleg">Informel</span></label>
+            <label class="sopt"><input type="radio" name="s2" value="2" onchange="note('s2',2)"><span class="sbtn">2</span><span class="sleg">Partiel</span></label>
+            <label class="sopt"><input type="radio" name="s2" value="3" onchange="note('s2',3)"><span class="sbtn">3</span><span class="sleg">Dispositifs formels</span></label>
+            <label class="sopt"><input type="radio" name="s2" value="4" onchange="note('s2',4)"><span class="sbtn">4</span><span class="sleg">Culture QVT intégrée</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-s">2.2 Dialogue social</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-s">S3</div>
+          <div class="qtext">
+            <div class="qlabel">Des instances de dialogue social (CSE, commissions paritaires, réunions d'équipe formalisées) sont-elles en place ?</div>
+          </div>
+          <div class="qscore"><span id="sc-s3" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="s3" value="0" onchange="note('s3',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="s3" value="1" onchange="note('s3',1)"><span class="sbtn">1</span><span class="sleg">Informel</span></label>
+            <label class="sopt"><input type="radio" name="s3" value="2" onchange="note('s3',2)"><span class="sbtn">2</span><span class="sleg">Réunions ponctuelles</span></label>
+            <label class="sopt"><input type="radio" name="s3" value="3" onchange="note('s3',3)"><span class="sbtn">3</span><span class="sleg">Instances formelles</span></label>
+            <label class="sopt"><input type="radio" name="s3" value="4" onchange="note('s3',4)"><span class="sbtn">4</span><span class="sleg">Culture dialogue</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-s">2.3 Compétences & formation</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-s">S4</div>
+          <div class="qtext">
+            <div class="qlabel">Un plan de formation couvrant salariés ET bénévoles est-il établi et suivi annuellement ?</div>
+          </div>
+          <div class="qscore"><span id="sc-s4" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="s4" value="0" onchange="note('s4',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="s4" value="1" onchange="note('s4',1)"><span class="sbtn">1</span><span class="sleg">Salariés seuls</span></label>
+            <label class="sopt"><input type="radio" name="s4" value="2" onchange="note('s4',2)"><span class="sbtn">2</span><span class="sleg">+ Bénévoles partiel</span></label>
+            <label class="sopt"><input type="radio" name="s4" value="3" onchange="note('s4',3)"><span class="sbtn">3</span><span class="sleg">Tous acteurs</span></label>
+            <label class="sopt"><input type="radio" name="s4" value="4" onchange="note('s4',4)"><span class="sbtn">4</span><span class="sleg">GPEC ESS intégré</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-s">S5</div>
+          <div class="qtext">
+            <div class="qlabel">Les nouveaux bénévoles bénéficient-ils d'un processus d'intégration structuré ?</div>
+          </div>
+          <div class="qscore"><span id="sc-s5" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="s5" value="0" onchange="note('s5',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="s5" value="1" onchange="note('s5',1)"><span class="sbtn">1</span><span class="sleg">Oral seul</span></label>
+            <label class="sopt"><input type="radio" name="s5" value="2" onchange="note('s5',2)"><span class="sbtn">2</span><span class="sleg">Kit partiel</span></label>
+            <label class="sopt"><input type="radio" name="s5" value="3" onchange="note('s5',3)"><span class="sbtn">3</span><span class="sleg">Process complet</span></label>
+            <label class="sopt"><input type="radio" name="s5" value="4" onchange="note('s5',4)"><span class="sbtn">4</span><span class="sleg">Évalué & amélioré</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-s">2.4 Discrimination & égalité des chances</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-s">S6</div>
+          <div class="qtext">
+            <div class="qlabel">Une politique de lutte contre les discriminations est-elle formalisée avec un référent désigné ?</div>
+          </div>
+          <div class="qscore"><span id="sc-s6" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="s6" value="0" onchange="note('s6',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="s6" value="1" onchange="note('s6',1)"><span class="sbtn">1</span><span class="sleg">Informel</span></label>
+            <label class="sopt"><input type="radio" name="s6" value="2" onchange="note('s6',2)"><span class="sbtn">2</span><span class="sleg">Charte seule</span></label>
+            <label class="sopt"><input type="radio" name="s6" value="3" onchange="note('s6',3)"><span class="sbtn">3</span><span class="sleg">Référent + process</span></label>
+            <label class="sopt"><input type="radio" name="s6" value="4" onchange="note('s6',4)"><span class="sbtn">4</span><span class="sleg">Suivi indicateurs</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-s">S7</div>
+          <div class="qtext">
+            <div class="qlabel">La politique de rémunération est-elle transparente et équitable entre les différentes catégories de personnel ?</div>
+          </div>
+          <div class="qscore"><span id="sc-s7" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="s7" value="0" onchange="note('s7',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="s7" value="1" onchange="note('s7',1)"><span class="sbtn">1</span><span class="sleg">Informel</span></label>
+            <label class="sopt"><input type="radio" name="s7" value="2" onchange="note('s7',2)"><span class="sbtn">2</span><span class="sleg">Partielle</span></label>
+            <label class="sopt"><input type="radio" name="s7" value="3" onchange="note('s7',3)"><span class="sbtn">3</span><span class="sleg">Grille formalisée</span></label>
+            <label class="sopt"><input type="radio" name="s7" value="4" onchange="note('s7',4)"><span class="sbtn">4</span><span class="sleg">Transparente + équité</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+    </div><!-- /ds -->
+
+    <!-- ══ ENVIRONNEMENT ══ -->
+    <div id="de" class="dpanel">
+      <div class="axe-head ah-e">
+        <div class="axe-head-emoji">🌿</div>
+        <div>
+          <div class="ah-title">Environnement</div>
+          <div class="ah-sub">Changement climatique · Pollution · Ressources aquatiques · Biodiversité · Économie circulaire — Outil UDES recommandé pour les associations de l'ESS (mesure GES spécialisée).</div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-e">3.1 Changement climatique & GES</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-e">E1</div>
+          <div class="qtext">
+            <div class="qlabel">Les consommations d'énergie (Scope 1 & 2) sont-elles suivies pour l'ensemble des sites et logements mis à disposition ?</div>
+          </div>
+          <div class="qscore"><span id="sc-e1" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="e1" value="0" onchange="note('e1',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="e1" value="1" onchange="note('e1',1)"><span class="sbtn">1</span><span class="sleg">Factures seules</span></label>
+            <label class="sopt"><input type="radio" name="e1" value="2" onchange="note('e1',2)"><span class="sbtn">2</span><span class="sleg">Suivi partiel</span></label>
+            <label class="sopt"><input type="radio" name="e1" value="3" onchange="note('e1',3)"><span class="sbtn">3</span><span class="sleg">Suivi complet</span></label>
+            <label class="sopt"><input type="radio" name="e1" value="4" onchange="note('e1',4)"><span class="sbtn">4</span><span class="sleg">Bilan carbone + obj.</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea placeholder="Décrire le suivi des consommations énergétiques et les sites couverts…"></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-e">E2</div>
+          <div class="qtext">
+            <div class="qlabel">Le Scope 3 (déplacements bénévoles, logistique collecte, achats) est-il estimé ou mesuré ?</div>
+          </div>
+          <div class="qscore"><span id="sc-e2" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="e2" value="0" onchange="note('e2',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="e2" value="1" onchange="note('e2',1)"><span class="sbtn">1</span><span class="sleg">Conscient</span></label>
+            <label class="sopt"><input type="radio" name="e2" value="2" onchange="note('e2',2)"><span class="sbtn">2</span><span class="sleg">Estimé</span></label>
+            <label class="sopt"><input type="radio" name="e2" value="3" onchange="note('e2',3)"><span class="sbtn">3</span><span class="sleg">Mesuré</span></label>
+            <label class="sopt"><input type="radio" name="e2" value="4" onchange="note('e2',4)"><span class="sbtn">4</span><span class="sleg">Plan de réduction</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-e">3.2 Pollution & ressources aquatiques</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-e">E3</div>
+          <div class="qtext">
+            <div class="qlabel">La consommation d'eau est-elle suivie pour l'ensemble des sites et logements mis à disposition des personnes en insertion ?</div>
+          </div>
+          <div class="qscore"><span id="sc-e3" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="e3" value="0" onchange="note('e3',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="e3" value="1" onchange="note('e3',1)"><span class="sbtn">1</span><span class="sleg">Siège seul</span></label>
+            <label class="sopt"><input type="radio" name="e3" value="2" onchange="note('e3',2)"><span class="sbtn">2</span><span class="sleg">Partiel</span></label>
+            <label class="sopt"><input type="radio" name="e3" value="3" onchange="note('e3',3)"><span class="sbtn">3</span><span class="sleg">Tous sites</span></label>
+            <label class="sopt"><input type="radio" name="e3" value="4" onchange="note('e3',4)"><span class="sbtn">4</span><span class="sleg">Suivi + objectifs réd.</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-e">3.3 Biodiversité & économie circulaire</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-e">E4</div>
+          <div class="qtext">
+            <div class="qlabel">Les activités de collecte, tri, réparation et réemploi sont-elles quantifiées (tonnes, valeur évitée, taux de réemploi) ?</div>
+          </div>
+          <div class="qscore"><span id="sc-e4" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="e4" value="0" onchange="note('e4',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="e4" value="1" onchange="note('e4',1)"><span class="sbtn">1</span><span class="sleg">Estimé</span></label>
+            <label class="sopt"><input type="radio" name="e4" value="2" onchange="note('e4',2)"><span class="sbtn">2</span><span class="sleg">Tonnes seules</span></label>
+            <label class="sopt"><input type="radio" name="e4" value="3" onchange="note('e4',3)"><span class="sbtn">3</span><span class="sleg">Tonnes + valeur</span></label>
+            <label class="sopt"><input type="radio" name="e4" value="4" onchange="note('e4',4)"><span class="sbtn">4</span><span class="sleg">Rapport certifié</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label>
+          <textarea placeholder="Décrire les volumes collectés, triés, réparés et revendus…"></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-e">E5</div>
+          <div class="qtext">
+            <div class="qlabel">L'association a-t-elle identifié les risques climatiques susceptibles d'augmenter la précarité de son public cible ?</div>
+          </div>
+          <div class="qscore"><span id="sc-e5" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="e5" value="0" onchange="note('e5',0)"><span class="sbtn">0</span><span class="sleg">Non conscient</span></label>
+            <label class="sopt"><input type="radio" name="e5" value="1" onchange="note('e5',1)"><span class="sbtn">1</span><span class="sleg">Conscient</span></label>
+            <label class="sopt"><input type="radio" name="e5" value="2" onchange="note('e5',2)"><span class="sbtn">2</span><span class="sleg">Réflexion engagée</span></label>
+            <label class="sopt"><input type="radio" name="e5" value="3" onchange="note('e5',3)"><span class="sbtn">3</span><span class="sleg">Analyse formelle</span></label>
+            <label class="sopt"><input type="radio" name="e5" value="4" onchange="note('e5',4)"><span class="sbtn">4</span><span class="sleg">Plan d'adaptation</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-e">E6</div>
+          <div class="qtext">
+            <div class="qlabel">Une politique d'achats responsables (fournisseurs ESS, circuits courts, produits recyclés) est-elle en place ?</div>
+          </div>
+          <div class="qscore"><span id="sc-e6" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="e6" value="0" onchange="note('e6',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="e6" value="1" onchange="note('e6',1)"><span class="sbtn">1</span><span class="sleg">Ponctuel</span></label>
+            <label class="sopt"><input type="radio" name="e6" value="2" onchange="note('e6',2)"><span class="sbtn">2</span><span class="sleg">Partiel</span></label>
+            <label class="sopt"><input type="radio" name="e6" value="3" onchange="note('e6',3)"><span class="sbtn">3</span><span class="sleg">Politique formelle</span></label>
+            <label class="sopt"><input type="radio" name="e6" value="4" onchange="note('e6',4)"><span class="sbtn">4</span><span class="sleg">100% ESS + suivi</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+    </div><!-- /de -->
+
+    <!-- ══ SOCIÉTAL ══ -->
+    <div id="dsoc" class="dpanel">
+      <div class="axe-head ah-soc">
+        <div class="axe-head-emoji">🌍</div>
+        <div>
+          <div class="ah-title">Sociétal</div>
+          <div class="ah-sub">Droits fondamentaux · Qualité de vie au sein de l'association · Satisfaction bénéficiaires & bénévoles — Évaluer l'impact humain et territorial de l'association.</div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-soc">4.1 Droits fondamentaux des personnes accueillies</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-soc">C1</div>
+          <div class="qtext">
+            <div class="qlabel">Le respect de la dignité et des droits fondamentaux des personnes en insertion est-il encadré par une charte ou des procédures formelles ?</div>
+          </div>
+          <div class="qscore"><span id="sc-c1" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="c1" value="0" onchange="note('c1',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="c1" value="1" onchange="note('c1',1)"><span class="sbtn">1</span><span class="sleg">Informel</span></label>
+            <label class="sopt"><input type="radio" name="c1" value="2" onchange="note('c1',2)"><span class="sbtn">2</span><span class="sleg">Charte seule</span></label>
+            <label class="sopt"><input type="radio" name="c1" value="3" onchange="note('c1',3)"><span class="sbtn">3</span><span class="sleg">Procédures formelles</span></label>
+            <label class="sopt"><input type="radio" name="c1" value="4" onchange="note('c1',4)"><span class="sbtn">4</span><span class="sleg">Évalué + amélioré</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label>
+          <textarea placeholder="Ex : La charte des compagnons précise les règles de vie commune. Des procédures existent-elles en cas de conflit ou de violence ?"></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-soc">C2</div>
+          <div class="qtext">
+            <div class="qlabel">L'accompagnement social individualisé des bénéficiaires est-il documenté et traçable ?</div>
+          </div>
+          <div class="qscore"><span id="sc-c2" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="c2" value="0" onchange="note('c2',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="c2" value="1" onchange="note('c2',1)"><span class="sbtn">1</span><span class="sleg">Informel</span></label>
+            <label class="sopt"><input type="radio" name="c2" value="2" onchange="note('c2',2)"><span class="sbtn">2</span><span class="sleg">Fiches terrain</span></label>
+            <label class="sopt"><input type="radio" name="c2" value="3" onchange="note('c2',3)"><span class="sbtn">3</span><span class="sleg">Dossiers structurés</span></label>
+            <label class="sopt"><input type="radio" name="c2" value="4" onchange="note('c2',4)"><span class="sbtn">4</span><span class="sleg">Système de suivi</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-soc">4.2 Qualité de vie au sein de l'association</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-soc">C3</div>
+          <div class="qtext">
+            <div class="qlabel">La communication interne est-elle fluide, inclusive et accessible à tous les acteurs (salariés, bénévoles, compagnons) ?</div>
+          </div>
+          <div class="qscore"><span id="sc-c3" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="c3" value="0" onchange="note('c3',0)"><span class="sbtn">0</span><span class="sleg">Défaillante</span></label>
+            <label class="sopt"><input type="radio" name="c3" value="1" onchange="note('c3',1)"><span class="sbtn">1</span><span class="sleg">Top-down seule</span></label>
+            <label class="sopt"><input type="radio" name="c3" value="2" onchange="note('c3',2)"><span class="sbtn">2</span><span class="sleg">Partielle</span></label>
+            <label class="sopt"><input type="radio" name="c3" value="3" onchange="note('c3',3)"><span class="sbtn">3</span><span class="sleg">Fluide & accessible</span></label>
+            <label class="sopt"><input type="radio" name="c3" value="4" onchange="note('c3',4)"><span class="sbtn">4</span><span class="sleg">Inclusive & évaluée</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-soc">C4</div>
+          <div class="qtext">
+            <div class="qlabel">L'association mesure-t-elle son ancrage territorial et son impact économique local (emplois créés, valeur générée, partenariats) ?</div>
+          </div>
+          <div class="qscore"><span id="sc-c4" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="c4" value="0" onchange="note('c4',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="c4" value="1" onchange="note('c4',1)"><span class="sbtn">1</span><span class="sleg">Estimé</span></label>
+            <label class="sopt"><input type="radio" name="c4" value="2" onchange="note('c4',2)"><span class="sbtn">2</span><span class="sleg">Quelques données</span></label>
+            <label class="sopt"><input type="radio" name="c4" value="3" onchange="note('c4',3)"><span class="sbtn">3</span><span class="sleg">Rapport activité</span></label>
+            <label class="sopt"><input type="radio" name="c4" value="4" onchange="note('c4',4)"><span class="sbtn">4</span><span class="sleg">Mesure d'impact</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+
+      <div class="sub-label sl-soc">4.3 Satisfaction bénéficiaires & bénévoles</div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-soc">C5</div>
+          <div class="qtext">
+            <div class="qlabel">La satisfaction et le bien-être des bénéficiaires (personnes en insertion) sont-ils mesurés de manière régulière ?</div>
+          </div>
+          <div class="qscore"><span id="sc-c5" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="c5" value="0" onchange="note('c5',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="c5" value="1" onchange="note('c5',1)"><span class="sbtn">1</span><span class="sleg">Informel</span></label>
+            <label class="sopt"><input type="radio" name="c5" value="2" onchange="note('c5',2)"><span class="sbtn">2</span><span class="sleg">Ponctuel</span></label>
+            <label class="sopt"><input type="radio" name="c5" value="3" onchange="note('c5',3)"><span class="sbtn">3</span><span class="sleg">Régulier + analysé</span></label>
+            <label class="sopt"><input type="radio" name="c5" value="4" onchange="note('c5',4)"><span class="sbtn">4</span><span class="sleg">Intégré au pilotage</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label>
+          <textarea placeholder="Ex : Des entretiens de bilan sont-ils réalisés avec les compagnons à 6 mois et 12 mois de leur parcours ?"></textarea></div>
+        </div>
+      </div>
+
+      <div class="qb">
+        <div class="qb-head" onclick="flip(this)">
+          <div class="qnum qn-soc">C6</div>
+          <div class="qtext">
+            <div class="qlabel">L'engagement et la satisfaction des bénévoles sont-ils mesurés et font-ils l'objet d'actions d'amélioration ?</div>
+          </div>
+          <div class="qscore"><span id="sc-c6" class="sc-badge sc0">—</span></div>
+        </div>
+        <div class="qbody shut">
+          <div class="scale">
+            <label class="sopt"><input type="radio" name="c6" value="0" onchange="note('c6',0)"><span class="sbtn">0</span><span class="sleg">Non</span></label>
+            <label class="sopt"><input type="radio" name="c6" value="1" onchange="note('c6',1)"><span class="sbtn">1</span><span class="sleg">Informel</span></label>
+            <label class="sopt"><input type="radio" name="c6" value="2" onchange="note('c6',2)"><span class="sbtn">2</span><span class="sleg">Ponctuel</span></label>
+            <label class="sopt"><input type="radio" name="c6" value="3" onchange="note('c6',3)"><span class="sbtn">3</span><span class="sleg">Enquêtes annuelles</span></label>
+            <label class="sopt"><input type="radio" name="c6" value="4" onchange="note('c6',4)"><span class="sbtn">4</span><span class="sleg">Culture reconnais.</span></label>
+          </div>
+          <div class="obs-field"><label>Observations :</label><textarea></textarea></div>
+        </div>
+      </div>
+    </div><!-- /dsoc -->
+
+    </div><!-- /questions -->
+
+    <!-- ─── SCORE PANEL ─── -->
+    <div class="score-panel">
+      <div class="sp-title">Score de Maturité RSO</div>
+      <div class="circle-wrap">
+        <div class="circle" id="mainCircle">
+          <div class="circle-val" id="mainVal">0%</div>
+        </div>
+        <div class="circle-label">Score global</div>
+      </div>
+
+      <div class="axe-row">
+        <div class="axe-name">🏛️ Gouvernance</div>
+        <div class="bar-wrap"><div class="bar-fill bf-g" id="bar-g" style="width:0%"></div></div>
+        <div class="axe-pct ap-g" id="pct-g">—</div>
+      </div>
+      <div class="axe-row">
+        <div class="axe-name">🤝 Social</div>
+        <div class="bar-wrap"><div class="bar-fill bf-s" id="bar-s" style="width:0%"></div></div>
+        <div class="axe-pct ap-s" id="pct-s">—</div>
+      </div>
+      <div class="axe-row">
+        <div class="axe-name">🌿 Environnement</div>
+        <div class="bar-wrap"><div class="bar-fill bf-e" id="bar-e" style="width:0%"></div></div>
+        <div class="axe-pct ap-e" id="pct-e">—</div>
+      </div>
+      <div class="axe-row">
+        <div class="axe-name">🌍 Sociétal</div>
+        <div class="bar-wrap"><div class="bar-fill bf-soc" id="bar-soc" style="width:0%"></div></div>
+        <div class="axe-pct ap-soc" id="pct-soc">—</div>
+      </div>
+
+      <div class="niveau-box niv-d" id="niveauBox">En attente…</div>
+
+      <div class="reco-list" id="recoList">
+        <div class="reco-hd">Recommandations</div>
+        <div class="reco-item">Renseignez les questions pour afficher les priorités</div>
+      </div>
+
+      <button class="btn btn-main" style="width:100%;justify-content:center;margin-top:16px" onclick="synthese()">
+        📄 Générer la synthèse
+      </button>
+    </div>
+
+  </div><!-- /layout-diag -->
+</div><!-- /p2 -->
+
+<!-- ══════════════════════════════════════
+     PAGE 3 — IMPACTS
+══════════════════════════════════════ -->
+<div id="p3" class="page">
+  <h2 class="page-title">Identification & Hiérarchisation des Impacts</h2>
+  <p class="page-desc">Avant la mise en place de la démarche RSO et des plans d'actions, l'expert-comptable réalise un état des lieux des principaux impacts de l'association. Cet outil permet d'identifier et de hiérarchiser les impacts <strong>sociaux</strong>, <strong>environnementaux</strong> et <strong>territoriaux</strong> afin d'orienter les priorités de la démarche et de préparer une future mesure d'impact.</p>
+
+  <div class="callout callout-info">
+    <strong>Mode d'emploi :</strong> Pour chaque impact identifié, évaluer son <strong>intensité</strong> (ampleur des effets sur les bénéficiaires, l'environnement ou le territoire).
+  </div>
+
+  <!-- SOUS-ONGLETS IMPACTS -->
+  <div class="diag-nav">
+    <button class="diag-tab dt-s on" onclick="goImpact('imp-s',this)"><span>🤝</span>Impacts Sociaux</button>
+    <button class="diag-tab dt-e"   onclick="goImpact('imp-e',this)"><span>🌿</span>Impacts Environnementaux</button>
+    <button class="diag-tab dt-g"   onclick="goImpact('imp-t',this)"><span>📍</span>Impacts Territoriaux</button>
+  </div>
+
+  <!-- ══ IMPACTS SOCIAUX ══ -->
+  <div id="imp-s" class="dpanel on">
+    <div class="axe-head ah-s">
+      <div class="axe-head-emoji">🤝</div>
+      <div>
+        <div class="ah-title">Impacts Sociaux</div>
+        <div class="ah-sub">Effets de l'action associative sur les personnes — bénéficiaires en insertion, bénévoles, salariés et familles concernées.</div>
+      </div>
+    </div>
+
+    <div class="imp-table-wrap card">
+      <div class="card-label">Identification & hiérarchisation des impacts sociaux</div>
+      <table class="dt" style="margin-top:4px">
+        <thead>
+          <tr>
+            <th style="width:32%">Impact identifié</th>
+            <th style="width:10%">Type</th>
+            <th style="width:12%">Intensité <span style="font-weight:300;font-size:9px">(1→4)</span></th>
+            
+            <th style="width:10%">Priorité</th>
+            <th style="width:24%">Observations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Réinsertion sociale & retour vers l'emploi des personnes en situation de précarité</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Restauration de la dignité et de l'estime de soi des personnes accueillies</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Reconstruction du lien social et prévention de l'isolement</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Développement des compétences professionnelles des bénéficiaires</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Valorisation et engagement des bénévoles</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Risque d'épuisement des équipes (salariés, bénévoles) face à la charge émotionnelle</td>
+            <td><span class="imp-badge imp-neg">Négatif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          
+          <tr class="add-row">
+            <td colspan="6">
+              <button class="btn-add" onclick="addRow('imp-s-tbody', 'social')">+ Ajouter un impact</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ IMPACTS ENVIRONNEMENTAUX ══ -->
+  <div id="imp-e" class="dpanel">
+    <div class="axe-head ah-e">
+      <div class="axe-head-emoji">🌿</div>
+      <div>
+        <div class="ah-title">Impacts Environnementaux</div>
+        <div class="ah-sub">Effets des activités de l'association sur l'environnement — positifs (économie circulaire, réemploi) et négatifs (émissions, déchets, consommations).</div>
+      </div>
+    </div>
+
+    <div class="imp-table-wrap card">
+      <div class="card-label">Identification & hiérarchisation des impacts environnementaux</div>
+      <table class="dt" style="margin-top:4px">
+        <thead>
+          <tr>
+            <th style="width:32%">Impact identifié</th>
+            <th style="width:10%">Type</th>
+            <th style="width:12%">Intensité <span style="font-weight:300;font-size:9px">(1→4)</span></th>
+            
+            <th style="width:10%">Priorité</th>
+            <th style="width:24%">Observations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Détournement de déchets de la décharge via la collecte et le réemploi</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Ex : tonnes collectées / an…"></td>
+          </tr>
+          <tr>
+            <td>Réduction des émissions de GES grâce au réemploi (évitement de production neuve)</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Émissions GES liées aux déplacements (collecte, transport des bénévoles)</td>
+            <td><span class="imp-badge imp-neg">Négatif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Consommation d'énergie des locaux et entrepôts</td>
+            <td><span class="imp-badge imp-neg">Négatif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Consommation d'eau (sites + logements mis à disposition)</td>
+            <td><span class="imp-badge imp-neg">Négatif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Sensibilisation des bénéficiaires et bénévoles aux enjeux environnementaux</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          
+          <tr class="add-row">
+            <td colspan="6">
+              <button class="btn-add" onclick="addRow('imp-e-tbody', 'enviro')">+ Ajouter un impact</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ IMPACTS TERRITORIAUX ══ -->
+  <div id="imp-t" class="dpanel">
+    <div class="axe-head ah-g">
+      <div class="axe-head-emoji">📍</div>
+      <div>
+        <div class="ah-title">Impacts Territoriaux</div>
+        <div class="ah-sub">Effets de l'action associative sur le territoire local — dynamique économique, cohésion sociale, partenariats et rayonnement.</div>
+      </div>
+    </div>
+
+    <div class="imp-table-wrap card">
+      <div class="card-label">Identification & hiérarchisation des impacts territoriaux</div>
+      <table class="dt" style="margin-top:4px">
+        <thead>
+          <tr>
+            <th style="width:32%">Impact identifié</th>
+            <th style="width:10%">Type</th>
+            <th style="width:12%">Intensité <span style="font-weight:300;font-size:9px">(1→4)</span></th>
+            
+            <th style="width:10%">Priorité</th>
+            <th style="width:24%">Observations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Création et maintien d'emplois locaux (salariés permanents + personnes en insertion)</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Dynamisation du tissu économique local (achats locaux, partenariats entreprises)</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Renforcement de la cohésion sociale sur le territoire</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Partenariats formalisés avec les acteurs publics et institutionnels du territoire</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Accessibilité de biens à prix solidaires pour les ménages modestes du territoire</td>
+            <td><span class="imp-badge imp-pos">Positif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          <tr>
+            <td>Dépendance aux financements publics locaux (risque de fragilité)</td>
+            <td><span class="imp-badge imp-neg">Négatif</span></td>
+            <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+            
+            <td class="prio-cell"><span class="prio-badge">—</span></td>
+            <td><input type="text" placeholder="Préciser…"></td>
+          </tr>
+          
+          <tr class="add-row">
+            <td colspan="6">
+              <button class="btn-add" onclick="addRow('imp-t-tbody', 'gouv')">+ Ajouter un impact</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SYNTHÈSE HIÉRARCHISATION -->
+  <div style="margin-top:28px">
+    <div class="section-head">
+      <div class="section-icon si-green">📊</div>
+      <div>
+        <div class="section-title-sm">Synthèse de hiérarchisation — Impacts prioritaires</div>
+        <div class="section-title-sub">À compléter après l'évaluation des trois catégories d'impacts</div>
+      </div>
+    </div>
+    <div class="g3">
+      <div class="card">
+        <div class="card-label"><span style="color:var(--b)">● Impacts sociaux prioritaires</span></div>
+        <textarea placeholder="Lister ici les impacts sociaux retenus comme prioritaires (intensité forte + maîtrise suffisante)…" style="min-height:90px"></textarea>
+      </div>
+      <div class="card">
+        <div class="card-label"><span style="color:#2D6B2A">● Impacts environnementaux prioritaires</span></div>
+        <textarea placeholder="Lister ici les impacts environnementaux retenus comme prioritaires…" style="min-height:90px"></textarea>
+      </div>
+      <div class="card">
+        <div class="card-label"><span style="color:var(--g)">● Impacts territoriaux prioritaires</span></div>
+        <textarea placeholder="Lister ici les impacts territoriaux retenus comme prioritaires…" style="min-height:90px"></textarea>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <div class="card-label">Observations générales & orientations pour la démarche RSO</div>
+      <textarea placeholder="Synthèse de l'expert-comptable : principaux enseignements de cet état des lieux, enjeux matériels à retenir en priorité pour la mise en place du reporting et des plans d'actions…" style="min-height:80px"></textarea>
+    </div>
+  </div>
+
+  <div class="btn-row" style="margin-top:20px">
+    <button class="btn btn-out" onclick="window.print()">🖨️ Imprimer</button>
+    <button class="btn btn-main" onclick="goPage('p2', document.querySelectorAll('.main-tab')[1])">← Retour au diagnostic</button>
+    <button class="btn" style="background:var(--ink);color:white;" onclick="exportSynthese()">📋 Formaliser les réponses</button>
+  </div>
+</div>
+
+<script>
+// ─── NAVIGATION ───
+function goPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.main-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function goDiag(id, btn) {
+  document.querySelectorAll('.dpanel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.diag-tab').forEach(b => b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+function flip(h) {
+  h.nextElementSibling.classList.toggle('shut');
+}
+
+// ─── SCORING ───
+const S = {};
+const axes = {
+  g:   ['g1','g2','g3','g4','g5','g6','g7'],
+  s:   ['s1','s2','s3','s4','s5','s6','s7'],
+  e:   ['e1','e2','e3','e4','e5','e6'],
+  soc: ['c1','c2','c3','c4','c5','c6']
+};
+const recos = {
+  g:   'Renforcer la gouvernance participative',
+  s:   'Formaliser les pratiques RH & QVT spécifiques ESS',
+  e:   'Initier la mesure environnementale',
+  soc: 'Structurer l\'accompagnement social et la mesure de satisfaction'
+};
+
+function note(id, v) {
+  S[id] = v;
+  const el = document.getElementById('sc-' + id);
+  if (el) {
+    el.className = 'sc-badge sc' + Math.min(v, 4);
+    el.textContent = v + '/4';
+  }
+  refresh();
+}
+
+function pct(keys) {
+  const filled = keys.filter(k => S[k] !== undefined);
+  if (!filled.length) return null;
+  return Math.round(filled.reduce((a,k) => a + S[k], 0) / (filled.length * 4) * 100);
+}
+
+function refresh() {
+  const p = {};
+  let tot = 0, cnt = 0;
+  for (const [ax, keys] of Object.entries(axes)) {
+    p[ax] = pct(keys);
+    if (p[ax] !== null) { tot += p[ax]; cnt++; }
+  }
+  const global = cnt ? Math.round(tot / cnt) : 0;
+
+  // Bars
+  for (const ax of Object.keys(axes)) {
+    const v = p[ax];
+    document.getElementById('bar-' + ax).style.width = (v || 0) + '%';
+    document.getElementById('pct-' + ax).textContent = v !== null ? v + '%' : '—';
+  }
+
+  // Circle
+  document.getElementById('mainVal').textContent = global + '%';
+  const deg = Math.round(global / 100 * 360);
+  const col = global < 25 ? '#D94040' : global < 50 ? '#E8943A' : global < 75 ? '#1D5F8A' : '#2D6B4A';
+  document.getElementById('mainCircle').style.background =
+    `conic-gradient(${col} ${deg}deg, #D8E8E6 ${deg}deg)`;
+
+  // Niveau
+  const nb = document.getElementById('niveauBox');
+  if (global < 25)      { nb.className = 'niveau-box niv-d';  nb.textContent = '🌱 Débutant'; }
+  else if (global < 50) { nb.className = 'niveau-box niv-en'; nb.textContent = '📈 Engagé'; }
+  else if (global < 75) { nb.className = 'niveau-box niv-av'; nb.textContent = '⭐ Avancé'; }
+  else                  { nb.className = 'niveau-box niv-ex'; nb.textContent = '🏆 Exemplaire'; }
+
+  // Recos
+  const sorted = Object.entries(p).filter(([,v]) => v !== null).sort(([,a],[,b]) => a - b);
+  if (sorted.length) {
+    let h = '<div class="reco-hd">Priorités</div>';
+    sorted.slice(0, 3).forEach(([ax, v]) => {
+      h += `<div class="reco-item">${recos[ax]} (${v}%)</div>`;
+    });
+    document.getElementById('recoList').innerHTML = h;
+  }
+}
+
+function synthese() {
+  const g = document.getElementById('mainVal').textContent;
+  const lines = Object.keys(axes).map(ax => {
+    const v = document.getElementById('pct-' + ax).textContent;
+    const names = { g:'Gouvernance', s:'Social', e:'Environnement', soc:'Sociétal' };
+    return `${names[ax]} : ${v}`;
+  }).join('\n');
+  alert(`📋 Synthèse Diagnostic de Maturité RSO\n\nScore global : ${g}\n\n${lines}\n\n→ Ces résultats orienteront la sélection des indicateurs de reporting.`);
+}
+
+function goImpact(id, btn) {
+  document.querySelectorAll('#p3 .dpanel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('#p3 .diag-tab').forEach(b => b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+function calcPrio(sel) {
+  const row = sel.closest('tr');
+  const v = parseInt(sel.value) || 0;
+  const badge = row.querySelector('.prio-badge');
+  if (!v) { badge.className = 'prio-badge'; badge.textContent = '—'; return; }
+  if (v >= 4) { badge.className = 'prio-badge prio-haute'; badge.textContent = '🔴 Haute'; }
+  else if (v >= 3) { badge.className = 'prio-badge prio-moyenne'; badge.textContent = '🟠 Moyenne'; }
+  else { badge.className = 'prio-badge prio-faible'; badge.textContent = '🟢 Faible'; }
+}
+
+function addRow(tbodyId, color) {
+  const table = document.querySelector('#' + tbodyId.replace('-tbody','') + ' tbody') || 
+                document.querySelectorAll('.imp-table-wrap table tbody')[0];
+  // Find the add-row and insert before it
+  const panels = {'imp-s': 0, 'imp-e': 1, 'imp-t': 2};
+  const allTbodies = document.querySelectorAll('.imp-table-wrap table tbody');
+  let tbody;
+  if (tbodyId === 'imp-s-tbody') tbody = allTbodies[0];
+  else if (tbodyId === 'imp-e-tbody') tbody = allTbodies[1];
+  else tbody = allTbodies[2];
+  
+  const addRowEl = tbody.querySelector('.add-row');
+  const newRow = document.createElement('tr');
+  newRow.innerHTML = `
+    <td><input type="text" placeholder="Décrire l'impact…" style="width:100%"></td>
+    <td>
+      <select class="imp-sel" style="border:1px solid var(--line);border-radius:5px;padding:3px;font-size:12px">
+        <option value="">—</option>
+        <option value="pos">Positif</option>
+        <option value="neg">Négatif</option>
+      </select>
+    </td>
+    <td><select class="imp-sel" onchange="calcPrio(this)"><option value="">—</option><option value="1">1 – Faible</option><option value="2">2 – Modérée</option><option value="3">3 – Forte</option><option value="4">4 – Majeure</option></select></td>
+    
+    <td class="prio-cell"><span class="prio-badge">—</span></td>
+    <td><input type="text" placeholder="Observations…" style="width:100%"></td>
+  `;
+  tbody.insertBefore(newRow, addRowEl);
+}
+
+
+function exportSynthese() {
+  const today = new Date().toLocaleDateString('fr-FR', {day:'2-digit', month:'long', year:'numeric'});
+
+  // ── Scores ──
+  const axeNames = { g:'Gouvernance', s:'Social', e:'Environnement', soc:'Sociétal' };
+  const axeColors = { g:'#2D6B4A', s:'#1D5F8A', e:'#2D6B2A', soc:'#5B2D8A' };
+  const axeEmoji = { g:'🏛️', s:'🤝', e:'🌿', soc:'🌍' };
+  const axeKeys = {
+    g:['g1','g2','g3','g4','g5','g6','g7'],
+    s:['s1','s2','s3','s4','s5','s6','s7'],
+    e:['e1','e2','e3','e4','e5','e6'],
+    soc:['c1','c2','c3','c4','c5','c6']
+  };
+  const globalEl = document.getElementById('mainVal');
+  const globalScore = globalEl ? globalEl.textContent : '—';
+  const niveauEl = document.getElementById('niveauBox');
+  const niveau = niveauEl ? niveauEl.textContent : '—';
+
+  // Score bars HTML
+  let scoreBarsHtml = '';
+  for (const [ax, name] of Object.entries(axeNames)) {
+    const pctEl = document.getElementById('pct-' + ax);
+    const pct = (pctEl && pctEl.textContent !== '—') ? pctEl.textContent : '—';
+    const pctNum = parseInt(pct) || 0;
+    scoreBarsHtml += `
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+        <div style="width:120px;font-size:13px;font-weight:600;color:#3D5250;">${axeEmoji[ax]} ${name}</div>
+        <div style="flex:1;height:8px;background:#EBF8F0;border-radius:4px;overflow:hidden;">
+          <div style="width:${pctNum}%;height:100%;background:${axeColors[ax]};border-radius:4px;transition:width .5s;"></div>
+        </div>
+        <div style="width:36px;text-align:right;font-size:13px;font-weight:700;color:${axeColors[ax]};">${pct}</div>
+      </div>`;
+  }
+
+  // ── Détail questions HTML ──
+  let diagHtml = '';
+  const axeSection = { g:'🏛️ Gouvernance', s:'🤝 Social', e:'🌿 Environnement', soc:'🌍 Sociétal' };
+  const axeSectionColor = { g:'#2D6B4A', s:'#1D5F8A', e:'#2D6B2A', soc:'#5B2D8A' };
+  for (const [ax, keys] of Object.entries(axeKeys)) {
+    let rowsHtml = '';
+    for (const k of keys) {
+      const radios = document.querySelectorAll('input[name="' + k + '"]');
+      if (!radios.length) continue;
+      const qblock = radios[0].closest('.qb');
+      if (!qblock) continue;
+      const qlabel = qblock.querySelector('.qlabel');
+      const label = qlabel ? qlabel.textContent.trim() : k.toUpperCase();
+      const score = S[k] !== undefined ? S[k] : null;
+      const ta = qblock.querySelector('.obs-field textarea');
+      const obs = ta && ta.value.trim() ? ta.value.trim() : '';
+      const scoreColor = score === null ? '#8FA8A6' : score <= 1 ? '#D94040' : score === 2 ? '#D4B730' : score === 3 ? '#4CAF70' : '#2D6B4A';
+      const scoreBg = score === null ? '#F4F7F9' : score <= 1 ? '#FDE8E8' : score === 2 ? '#FBF5CC' : score === 3 ? '#DFF5E8' : '#C6ECD8';
+      rowsHtml += `
+        <tr>
+          <td style="padding:9px 14px;border-bottom:1px solid #EBF8F0;font-size:12.5px;color:#1C2B2A;vertical-align:top;width:65%;">${label}</td>
+          <td style="padding:9px 14px;border-bottom:1px solid #EBF8F0;text-align:center;vertical-align:top;width:10%;">
+            <span style="display:inline-block;padding:2px 10px;border-radius:10px;font-size:11.5px;font-weight:700;background:${scoreBg};color:${scoreColor};">${score !== null ? score+'/4' : '—'}</span>
+          </td>
+          <td style="padding:9px 14px;border-bottom:1px solid #EBF8F0;font-size:12px;color:#8FA8A6;vertical-align:top;width:25%;font-style:italic;">${obs}</td>
+        </tr>`;
+    }
+    diagHtml += `
+      <div style="margin-bottom:24px;">
+        <div style="background:${axeSectionColor[ax]};color:white;padding:8px 16px;border-radius:8px 8px 0 0;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">${axeSection[ax]}</div>
+        <table style="width:100%;border-collapse:collapse;background:white;border:1px solid #D8E8E6;border-top:none;border-radius:0 0 8px 8px;overflow:hidden;">
+          <thead>
+            <tr style="background:#F5FAF9;">
+              <th style="padding:8px 14px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#8FA8A6;text-align:left;border-bottom:1px solid #D8E8E6;">Question</th>
+              <th style="padding:8px 14px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#8FA8A6;text-align:center;border-bottom:1px solid #D8E8E6;">Note</th>
+              <th style="padding:8px 14px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#8FA8A6;text-align:left;border-bottom:1px solid #D8E8E6;">Observations</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>`;
+  }
+
+  // ── Impacts HTML ──
+  const impSections = [
+    { id:'imp-s', label:'🤝 Impacts Sociaux', color:'#1D5F8A', bg:'#EBF5FB' },
+    { id:'imp-e', label:'🌿 Impacts Environnementaux', color:'#2D6B2A', bg:'#EBF8F0' },
+    { id:'imp-t', label:'📍 Impacts Territoriaux', color:'#2D6B4A', bg:'#EBF8F0' }
+  ];
+  let impactsHtml = '';
+  for (const sec of impSections) {
+    const panel = document.getElementById(sec.id);
+    if (!panel) continue;
+    let rowsHtml = '';
+    const rows = panel.querySelectorAll('table tbody tr:not(.add-row)');
+    for (const row of rows) {
+      const cells = row.querySelectorAll('td');
+      if (cells.length < 3) continue;
+      const inputName = cells[0].querySelector('input');
+      const impactName = inputName ? inputName.value.trim() : cells[0].textContent.trim();
+      if (!impactName) continue;
+      const badge = cells[1].querySelector('.imp-badge');
+      const type = badge ? badge.textContent.trim() : '—';
+      const typeColor = type === 'Positif' ? '#2D6B4A' : '#D94040';
+      const typeBg = type === 'Positif' ? '#C6ECD8' : '#FDE8E8';
+      const intensiteSel = row.querySelector('.imp-sel');
+      const intensite = intensiteSel && intensiteSel.value ? intensiteSel.value + '/4' : '—';
+      const prioBadge = row.querySelector('.prio-badge');
+      const prio = prioBadge ? prioBadge.textContent.trim() : '—';
+      const prioColor = prio.includes('Haute') ? '#D94040' : prio.includes('Moyenne') ? '#E8943A' : prio.includes('Faible') ? '#2D6B4A' : '#8FA8A6';
+      const prioBg = prio.includes('Haute') ? '#FDE8E8' : prio.includes('Moyenne') ? '#FDF3EB' : prio.includes('Faible') ? '#C6ECD8' : '#F4F7F9';
+      const obsInput = cells[cells.length-1].querySelector('input');
+      const obs = obsInput && obsInput.value.trim() ? obsInput.value.trim() : '';
+      rowsHtml += `
+        <tr>
+          <td style="padding:9px 14px;border-bottom:1px solid #EBF8F0;font-size:12.5px;color:#1C2B2A;vertical-align:middle;width:42%;">${impactName}</td>
+          <td style="padding:9px 14px;border-bottom:1px solid #EBF8F0;text-align:center;vertical-align:middle;width:12%;">
+            <span style="display:inline-block;padding:2px 9px;border-radius:10px;font-size:10.5px;font-weight:700;background:${typeBg};color:${typeColor};">${type}</span>
+          </td>
+          <td style="padding:9px 14px;border-bottom:1px solid #EBF8F0;text-align:center;vertical-align:middle;width:12%;font-size:12.5px;font-weight:600;color:#3D5250;">${intensite}</td>
+          <td style="padding:9px 14px;border-bottom:1px solid #EBF8F0;text-align:center;vertical-align:middle;width:12%;">
+            <span style="display:inline-block;padding:2px 9px;border-radius:10px;font-size:10.5px;font-weight:700;background:${prioBg};color:${prioColor};">${prio}</span>
+          </td>
+          <td style="padding:9px 14px;border-bottom:1px solid #EBF8F0;font-size:12px;color:#8FA8A6;font-style:italic;vertical-align:middle;width:22%;">${obs}</td>
+        </tr>`;
+    }
+    if (!rowsHtml) rowsHtml = '<tr><td colspan="5" style="padding:10px 14px;color:#8FA8A6;font-size:12px;font-style:italic;">Aucun impact saisi</td></tr>';
+    impactsHtml += `
+      <div style="margin-bottom:24px;">
+        <div style="background:${sec.color};color:white;padding:8px 16px;border-radius:8px 8px 0 0;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;">${sec.label}</div>
+        <table style="width:100%;border-collapse:collapse;background:white;border:1px solid #D8E8E6;border-top:none;border-radius:0 0 8px 8px;overflow:hidden;">
+          <thead>
+            <tr style="background:#F5FAF9;">
+              <th style="padding:8px 14px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#8FA8A6;text-align:left;border-bottom:1px solid #D8E8E6;">Impact</th>
+              <th style="padding:8px 14px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#8FA8A6;text-align:center;border-bottom:1px solid #D8E8E6;">Type</th>
+              <th style="padding:8px 14px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#8FA8A6;text-align:center;border-bottom:1px solid #D8E8E6;">Intensité</th>
+              <th style="padding:8px 14px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#8FA8A6;text-align:center;border-bottom:1px solid #D8E8E6;">Priorité</th>
+              <th style="padding:8px 14px;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#8FA8A6;text-align:left;border-bottom:1px solid #D8E8E6;">Observations</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>`;
+  }
+
+  // ── Synthèse textuelle ──
+  const synthTAs = document.querySelectorAll('#p3 .g3 textarea');
+  const synthCards = document.querySelectorAll('#p3 .g3 + .card textarea');
+  const synthLabels = ['Impacts sociaux prioritaires','Impacts environnementaux prioritaires','Impacts territoriaux prioritaires'];
+  const synthColors = ['#1D5F8A','#2D6B2A','#2D6B4A'];
+  let synthHtml = '';
+  synthTAs.forEach((ta, i) => {
+    const val = ta.value.trim();
+    synthHtml += `
+      <div style="margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:${synthColors[i]||'#2D6B4A'};margin-bottom:5px;">${synthLabels[i]||''}</div>
+        <div style="background:white;border:1px solid #D8E8E6;border-radius:8px;padding:12px 16px;font-size:13px;color:${val?'#1C2B2A':'#8FA8A6'};font-style:${val?'normal':'italic'};">${val || 'Non renseigné'}</div>
+      </div>`;
+  });
+  synthCards.forEach(ta => {
+    const val = ta.value.trim();
+    if (val || synthCards.length) {
+      synthHtml += `
+        <div style="margin-bottom:12px;">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#2D6B4A;margin-bottom:5px;">Observations générales</div>
+          <div style="background:white;border:1px solid #D8E8E6;border-radius:8px;padding:12px 16px;font-size:13px;color:${val?'#1C2B2A':'#8FA8A6'};font-style:${val?'normal':'italic'};">${val || 'Non renseigné'}</div>
+        </div>`;
+    }
+  });
+
+  // ── Render window ──
+  const win = window.open('', '_blank', 'width=860,height=820,scrollbars=yes');
+  win.document.write(`<!DOCTYPE html><html><head>
+  <meta charset="UTF-8">
+  <title>Synthèse Diagnostic RSO</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Outfit:wght@300;400;500;600&display=swap');
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Outfit',sans-serif; background:#F5FAF9; color:#1C2B2A; padding:0; }
+    .header { background:#1C2B2A; padding:28px 40px; display:flex; align-items:flex-end; justify-content:space-between; }
+    .header h1 { font-family:'Playfair Display',serif; font-size:22px; color:white; line-height:1.2; }
+    .header h1 i { color:#52A876; font-style:italic; }
+    .header-date { color:rgba(255,255,255,.45); font-size:11.5px; }
+    .content { padding:36px 40px 60px; }
+    .block { margin-bottom:36px; }
+    .block-title { font-family:'Playfair Display',serif; font-size:16px; color:#2D6B4A; margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid #C6ECD8; display:flex; align-items:center; gap:8px; }
+    .score-global { display:flex; align-items:center; gap:20px; background:white; border:1px solid #D8E8E6; border-radius:12px; padding:18px 24px; margin-bottom:20px; }
+    .score-big { font-family:'Playfair Display',serif; font-size:42px; color:#2D6B4A; line-height:1; }
+    .score-label { font-size:12px; color:#8FA8A6; margin-top:3px; }
+    .niveau-chip { padding:5px 14px; border-radius:20px; font-size:12px; font-weight:700; }
+    .btn-print { display:inline-flex; align-items:center; gap:8px; margin-top:24px; padding:11px 24px; background:#2D6B4A; color:white; border:none; border-radius:8px; font-size:13px; cursor:pointer; font-family:'Outfit',sans-serif; font-weight:600; }
+    .btn-print:hover { background:#1C2B2A; }
+    @media print { .btn-print { display:none; } body { background:white; } .header { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+  </style>
+  </head><body>
+  <div class="header">
+    <div>
+      <div style="font-size:9.5px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#52A876;margin-bottom:8px;">Mémoire DEC — Emma Lamane-Lamothe</div>
+      <h1>Synthèse — Diagnostic de Maturité <i>RSO</i><br>Association de l'Économie Sociale et Solidaire</h1>
+    </div>
+    <div class="header-date">Édité le ${today}</div>
+  </div>
+  <div class="content">
+
+    <div class="block">
+      <div class="block-title">1. Score de Maturité RSO</div>
+      <div class="score-global">
+        <div>
+          <div class="score-big">${globalScore}</div>
+          <div class="score-label">Score global</div>
+        </div>
+        <div style="flex:1;">${scoreBarsHtml}</div>
+        <div>
+          <span class="niveau-chip" style="background:#C6ECD8;color:#2D6B4A;">${niveau}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="block">
+      <div class="block-title">2. Détail des réponses par axe</div>
+      ${diagHtml}
+    </div>
+
+    <div class="block">
+      <div class="block-title">3. Impacts identifiés</div>
+      ${impactsHtml}
+    </div>
+
+    <div class="block">
+      <div class="block-title">4. Synthèse & orientations</div>
+      ${synthHtml}
+    </div>
+
+    <button class="btn-print" onclick="window.print()">🖨️ Imprimer / Exporter en PDF</button>
+  </div>
+  </body></html>`);
+  win.document.close();
+}
+
+</script>
+</body>
+</html>
